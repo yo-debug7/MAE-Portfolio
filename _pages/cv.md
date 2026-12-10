@@ -68,6 +68,7 @@ I am currently studying mechanical engineering and am seeking to go into clean e
 - **Research Intern – Bidirectional Charging Technology**  
   January 2025
   - Investigated bidirectional charging technology and its potential applications under the guidance of Dr. Joshua DeVincenzo at Columbia University.
+  
 ---
 
 ## Achievements & Certifications
@@ -82,6 +83,7 @@ I am currently studying mechanical engineering and am seeking to go into clean e
   - Research and evaluate mechanical energy conversion mechanisms, including tether-and-pulley systems, rack-and-pinion designs, and rotational generators.
   - Explore floating structures that harness ocean wave motion to generate electricity and support coral reef restoration.
   - Evaluate design feasibility, mechanical efficiency, scalability, and prototyping methods.
+
 ---
 
 ## References

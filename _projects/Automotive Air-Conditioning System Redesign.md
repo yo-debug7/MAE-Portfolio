@@ -8,7 +8,7 @@ technologies:
   - Refrigerant Property Tables
   - Microsoft Excel
 featured: false
-image: /assets/images/automotive-ac-system.jpg
+image: /assets/images/function-graph.png
 imagealt: Schematic of an automotive vapor-compression refrigeration system showing the compressor, condenser, expansion valve, and evaporator
 ---
 

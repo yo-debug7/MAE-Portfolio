@@ -9,33 +9,32 @@ technologies:
   - Microsoft Excel
 featured: false
 image: /assets/images/function-graph.png
-imagealt: Schematic of an automotive vapor-compression refrigeration system showing the compressor, condenser, expansion valve, and evaporator
+imagealt: Graph illustrating the automotive air-conditioning thermodynamics project
+permalink: /projects/automotive-air-conditioning-system-redesign/
 ---
 
 ## Project Overview
 
 As part of Cornell University's MAE 2210 Thermodynamics course, I analyzed the conversion of an automotive air-conditioning system from R-134a to R-1234yf refrigerant.
 
-The objective was to maintain the same evaporator cooling capacity and operating temperatures while evaluating how the change in refrigerant affects system performance, energy consumption, and component requirements.
+The objective was to maintain the same evaporator cooling capacity and operating temperatures while evaluating how refrigerant selection affects system performance, energy consumption, and component requirements.
 
-The project involved applying the first and second laws of thermodynamics, evaluating saturated and superheated refrigerant properties, analyzing compressor efficiency, and comparing the performance of two vapor-compression refrigeration systems.
+The analysis applied the first and second laws of thermodynamics, saturated and superheated refrigerant property tables, isentropic compressor efficiency, and steady-flow energy balances.
 
-## System Description and Design Requirements
+## System Description
 
-The system consists of four primary components:
+The vapor-compression refrigeration cycle consists of four components:
 
-1. **Compressor:** Increases refrigerant pressure and enthalpy through mechanical work input.
-2. **Condenser:** Rejects heat to the surroundings, converting refrigerant vapor into saturated liquid.
+1. **Compressor:** Increases refrigerant pressure through mechanical work input.
+2. **Condenser:** Rejects heat to the surroundings and condenses vapor into saturated liquid.
 3. **Expansion Valve:** Reduces refrigerant pressure through an isenthalpic throttling process.
-4. **Evaporator:** Absorbs heat from the vehicle interior, vaporizing the refrigerant before it returns to the compressor.
+4. **Evaporator:** Absorbs heat from the vehicle interior and vaporizes the refrigerant.
 
-The refrigerant follows the cycle:
+The refrigerant follows the cycle **1 → 2 → 3 → 4 → 1**.
 
-**1 → 2 → 3 → 4 → 1**
+### Design Requirements
 
-Both refrigerants were evaluated under identical operating requirements.
-
-| Design Parameter | Value |
+| Parameter | Value |
 |---|---|
 | Evaporator Cooling Capacity | 6.50 kW |
 | Evaporator Saturation Temperature | 5°C |
@@ -45,44 +44,41 @@ Both refrigerants were evaluated under identical operating requirements.
 | Compressor Isentropic Efficiency | 75% |
 | Expansion Valve | Isenthalpic |
 
-The analysis assumes steady-state operation, negligible pressure losses, and negligible kinetic and potential energy changes.
+The analysis assumes steady-state operation, negligible pressure losses, and negligible changes in kinetic and potential energy.
 
 ---
 
 ## Part A — R-1234yf Operating Pressures
 
-Using the R-1234yf saturated-temperature property table, I determined the evaporator and condenser pressures at their specified saturation temperatures.
-
 ### Evaporator Pressure
 
-At the evaporator saturation temperature of 5°C:
+Using the saturated-temperature property table at 5°C:
 
 $$
-P_1=P_4=P_{sat}(5^\circ C)
+P_1=P_4=P_{\mathrm{sat}}(5^\circ\mathrm{C})
 $$
 
 $$
-P_1=P_4=3.7308\text{ bar}
+\boxed{P_1=P_4=3.7308\ \mathrm{bar}}
 $$
 
 ### Condenser Pressure
 
-At the condenser saturation temperature of 50°C:
+At 50°C:
 
 $$
-P_2=P_3=P_{sat}(50^\circ C)
+P_2=P_3=P_{\mathrm{sat}}(50^\circ\mathrm{C})
 $$
 
 $$
-P_2=P_3=13.023\text{ bar}
+\boxed{P_2=P_3=13.023\ \mathrm{bar}}
 $$
 
 ### Compressor Pressure Ratio
 
-The compressor pressure ratio was calculated using:
-
 $$
-r_p=\frac{P_{out}}{P_{in}}=\frac{P_2}{P_1}
+r_p=\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}
+=\frac{P_2}{P_1}
 $$
 
 $$
@@ -93,59 +89,69 @@ $$
 \boxed{r_p=3.4907}
 $$
 
-The original R-134a system had a pressure ratio of approximately 3.64.
-
-Therefore, the R-1234yf system operates with a slightly smaller compressor pressure ratio.
+The original R-134a system had a compressor pressure ratio of approximately 3.64, indicating that the R-1234yf system operates with a slightly lower pressure ratio.
 
 ---
 
 ## Part B — Thermodynamic State Analysis
 
-I used the R-1234yf saturation and superheated-vapor property tables to determine the enthalpy, entropy, specific volume, and phase of the refrigerant throughout the cycle.
+I used R-1234yf saturation and superheated-vapor property tables to determine the enthalpy, entropy, specific volume, and phase of the refrigerant throughout the cycle.
 
 ### State 1 — Compressor Inlet
 
 The refrigerant enters the compressor as saturated vapor at 5°C.
 
-From the saturated-temperature table:
+From the R-1234yf saturated-temperature table:
 
 $$
-h_1=h_g(5^\circ C)=366.52\text{ kJ/kg}
-$$
-
-$$
-s_1=s_g(5^\circ C)=1.5987\text{ kJ/(kg·K)}
+h_1=h_g(5^\circ\mathrm{C})
 $$
 
 $$
-v_1=v_g(5^\circ C)=0.0482\text{ m}^3\text{/kg}
+\boxed{h_1=366.52\ \mathrm{kJ/kg}}
+$$
+
+$$
+s_1=s_g(5^\circ\mathrm{C})
+$$
+
+$$
+\boxed{s_1=1.5987\ \mathrm{kJ/(kg\cdot K)}}
+$$
+
+$$
+v_1=v_g(5^\circ\mathrm{C})
+$$
+
+$$
+\boxed{v_1=0.0482\ \mathrm{m^3/kg}}
 $$
 
 ### State 3 — Condenser Outlet
 
 The refrigerant leaves the condenser as saturated liquid at 50°C.
 
-From the saturated-temperature table:
+$$
+h_3=h_f(50^\circ\mathrm{C})
+$$
 
 $$
-h_3=h_f(50^\circ C)=269.85\text{ kJ/kg}
+\boxed{h_3=269.85\ \mathrm{kJ/kg}}
 $$
 
 ### State 4 — Expansion-Valve Outlet
 
 The expansion valve is modeled as an isenthalpic device.
 
-Therefore:
-
 $$
 h_4=h_3
 $$
 
 $$
-h_4=269.85\text{ kJ/kg}
+\boxed{h_4=269.85\ \mathrm{kJ/kg}}
 $$
 
-To determine the quality at the expansion-valve outlet, I used the saturated-mixture relationship:
+The outlet quality is calculated using the saturated-mixture enthalpy relationship:
 
 $$
 h_4=h_f+x_4(h_g-h_f)
@@ -157,7 +163,7 @@ $$
 x_4=\frac{h_4-h_f}{h_g-h_f}
 $$
 
-Using the saturated properties at 5°C:
+Using saturated properties at 5°C:
 
 $$
 x_4=\frac{269.85-206.51}{366.52-206.51}
@@ -171,24 +177,24 @@ The refrigerant exits the expansion valve as a liquid-vapor mixture containing a
 
 ### State 2s — Ideal Compressor Outlet
 
-The ideal compressor was modeled as isentropic:
+The ideal compressor is modeled as isentropic:
 
 $$
 s_{2s}=s_1
 $$
 
 $$
-s_{2s}=1.5987\text{ kJ/(kg·K)}
+\boxed{s_{2s}=1.5987\ \mathrm{kJ/(kg\cdot K)}}
 $$
 
-At the condenser pressure of 13.023 bar, the saturation properties at 50°C are:
+At the condenser pressure, the saturation properties are:
 
 $$
-s_f=1.2312\text{ kJ/(kg·K)}
+s_f=1.2312\ \mathrm{kJ/(kg\cdot K)}
 $$
 
 $$
-s_g=1.6092\text{ kJ/(kg·K)}
+s_g=1.6092\ \mathrm{kJ/(kg\cdot K)}
 $$
 
 Since:
@@ -197,9 +203,9 @@ $$
 s_f<s_{2s}<s_g
 $$
 
-the ideal compressor outlet lies within the liquid-vapor saturation region.
+the ideal compressor outlet lies inside the liquid-vapor saturation region.
 
-The quality was calculated using:
+Its quality is determined by:
 
 $$
 x_{2s}=\frac{s_{2s}-s_f}{s_g-s_f}
@@ -213,7 +219,7 @@ $$
 \boxed{x_{2s}=0.9722}
 $$
 
-Using the saturated-mixture enthalpy equation:
+The ideal compressor discharge enthalpy is:
 
 $$
 h_{2s}=h_f+x_{2s}(h_g-h_f)
@@ -224,20 +230,18 @@ h_{2s}=269.85+(0.9722)(122.13)
 $$
 
 $$
-\boxed{h_{2s}=388.587\text{ kJ/kg}}
+\boxed{h_{2s}=388.587\ \mathrm{kJ/kg}}
 $$
 
 ### State 2 — Actual Compressor Outlet
 
-The actual compressor operates at an isentropic efficiency of 75%.
-
-The compressor efficiency relationship is:
+The compressor operates at an isentropic efficiency of 75%.
 
 $$
 \eta_c=\frac{h_{2s}-h_1}{h_2-h_1}
 $$
 
-Rearranging to solve for the actual outlet enthalpy:
+Rearranging:
 
 $$
 h_2=h_1+\frac{h_{2s}-h_1}{\eta_c}
@@ -250,58 +254,44 @@ h_2=366.52+\frac{388.587-366.52}{0.75}
 $$
 
 $$
-\boxed{h_2=395.943\text{ kJ/kg}}
+\boxed{h_2=395.943\ \mathrm{kJ/kg}}
 $$
 
-The actual compressor outlet is superheated vapor because its enthalpy exceeds that of saturated vapor at the condenser pressure.
+The actual compressor discharge is superheated vapor.
 
 ### Complete R-1234yf State Table
 
 | State | Pressure (bar) | Temperature / Phase | Enthalpy (kJ/kg) | Additional Properties |
 |---|---:|---|---:|---|
-| 1 | 3.7308 | 5°C, saturated vapor | 366.52 | s = 1.5987, v = 0.0482 |
-| 2s | 13.023 | 50°C, saturated mixture | 388.587 | s = 1.5987, x = 0.9722 |
-| 2 | 13.023 | Superheated vapor | 395.943 | Actual compressor outlet |
-| 3 | 13.023 | 50°C, saturated liquid | 269.85 | x = 0 |
-| 4 | 3.7308 | 5°C, saturated mixture | 269.85 | x = 0.3959 |
+| 1 | 3.7308 | 5°C, Saturated Vapor | 366.52 | s = 1.5987, v = 0.0482 |
+| 2s | 13.023 | 50°C, Saturated Mixture | 388.587 | s = 1.5987, x = 0.9722 |
+| 2 | 13.023 | Superheated Vapor | 395.943 | Actual Compressor Outlet |
+| 3 | 13.023 | 50°C, Saturated Liquid | 269.85 | x = 0 |
+| 4 | 3.7308 | 5°C, Saturated Mixture | 269.85 | x = 0.3959 |
 
-Entropy is expressed in kJ/(kg·K), specific volume in m³/kg, and quality is dimensionless.
-
-The ideal state 2s is used to evaluate compressor efficiency. The actual cycle follows states 1 → 2 → 3 → 4 → 1.
+Entropy values are expressed in kJ/(kg·K), specific volume in m³/kg, and quality is dimensionless.
 
 ---
 
 ## Part C — R-1234yf System Performance
 
-Using the calculated thermodynamic states, I applied steady-flow energy balances to determine the refrigeration effect, mass flow rate, compressor power, cooling COP, condenser heat rejection, and inlet volumetric flow.
-
 ### 1. Refrigeration Effect
-
-The refrigeration effect per unit mass is:
 
 $$
 q_e=h_1-h_4
 $$
-
-Substituting:
 
 $$
 q_e=366.52-269.85
 $$
 
 $$
-\boxed{q_e=96.67\text{ kJ/kg}}
+\boxed{q_e=96.67\ \mathrm{kJ/kg}}
 $$
 
 ### 2. Refrigerant Mass Flow Rate
 
-The required cooling capacity is:
-
-$$
-\dot Q_e=6.50\text{ kW}
-$$
-
-Using:
+The required evaporator cooling capacity is 6.50 kW.
 
 $$
 \dot Q_e=\dot m q_e
@@ -318,35 +308,30 @@ $$
 $$
 
 $$
-\boxed{\dot m=0.06724\text{ kg/s}}
+\boxed{\dot m=0.06724\ \mathrm{kg/s}}
 $$
 
 ### 3. Compressor Power
 
-The compressor power input is:
-
 $$
-\dot W_{c,in}=\dot m(h_2-h_1)
-$$
-
-Substituting:
-
-$$
-\dot W_{c,in}=(0.06724)(395.943-366.52)
+\dot W_{c,\mathrm{in}}=\dot m(h_2-h_1)
 $$
 
 $$
-\boxed{\dot W_{c,in}=1.9784\text{ kW}}
+\dot W_{c,\mathrm{in}}
+=(0.06724)(395.943-366.52)
 $$
 
-The compressor requires positive work input. Under the work-by-system sign convention, the signed work transfer is negative.
+$$
+\boxed{\dot W_{c,\mathrm{in}}=1.9784\ \mathrm{kW}}
+$$
+
+The positive value represents compressor power input. Under the work-by-system sign convention, signed compressor work is negative.
 
 ### 4. Cooling Coefficient of Performance
 
-The refrigeration COP is:
-
 $$
-COP_R=\frac{\dot Q_e}{\dot W_{c,in}}
+COP_R=\frac{\dot Q_e}{\dot W_{c,\mathrm{in}}}
 $$
 
 $$
@@ -359,10 +344,8 @@ $$
 
 ### 5. Condenser Heat Rejection
 
-From the overall refrigeration-cycle energy balance:
-
 $$
-\dot Q_c=\dot Q_e+\dot W_{c,in}
+\dot Q_c=\dot Q_e+\dot W_{c,\mathrm{in}}
 $$
 
 $$
@@ -370,35 +353,31 @@ $$
 $$
 
 $$
-\boxed{\dot Q_c=8.4784\text{ kW}}
+\boxed{\dot Q_c=8.4784\ \mathrm{kW}}
 $$
 
 ### 6. Compressor Inlet Volumetric Flow Rate
 
-The compressor inlet volumetric flow rate is:
-
 $$
 \dot V_1=\dot m v_1
 $$
-
-Using the rounded values from the calculation:
 
 $$
 \dot V_1=(0.06724)(0.0482)
 $$
 
 $$
-\dot V_1\approx0.00324\text{ m}^3\text{/s}
+\dot V_1\approx0.00324\ \mathrm{m^3/s}
 $$
 
 Converting to cubic meters per hour:
 
 $$
-\dot V_1=\dot V_1(\text{m}^3/\text{s})(3600)
+\dot V_1=0.00324(3600)
 $$
 
 $$
-\boxed{\dot V_1=11.664\text{ m}^3\text{/h}}
+\boxed{\dot V_1=11.664\ \mathrm{m^3/h}}
 $$
 
 ### R-1234yf Performance Summary
@@ -417,8 +396,6 @@ $$
 
 ## Part D — Refrigerant Conversion Evaluation
 
-I compared the R-1234yf results against the supplied R-134a baseline to evaluate the effects of refrigerant conversion.
-
 ### Performance Comparison
 
 | Performance Metric | R-134a | R-1234yf |
@@ -434,32 +411,30 @@ I compared the R-1234yf results against the supplied R-134a baseline to evaluate
 | Condenser Heat Rejection (kW) | 8.29 | 8.4784 |
 | Compressor Inlet Volume Flow (m³/h) | 10.19 | 11.664 |
 
-The discharge enthalpies are listed for completeness. Absolute enthalpy values should not be used alone to compare performance between different refrigerants; enthalpy differences are the relevant quantities.
+The enthalpy values are listed for completeness. Performance comparisons between refrigerants should use enthalpy differences rather than comparing absolute enthalpy values directly.
 
 ### 1. Refrigerant Mass Flow Change
 
-Percentage change was calculated using:
-
 $$
-\%\Delta=\frac{\text{new}-\text{old}}{\text{old}}\times100
+\%\Delta=\frac{\mathrm{New}-\mathrm{Old}}{\mathrm{Old}}\times100
 $$
 
 $$
-\%\Delta\dot m=
-\frac{0.06724-0.05031}{0.05031}\times100
+\%\Delta\dot m
+=\frac{0.06724-0.05031}{0.05031}\times100
 $$
 
 $$
 \boxed{\%\Delta\dot m=+33.65\%}
 $$
 
-The R-1234yf system requires a greater refrigerant mass flow to maintain the same cooling capacity because it absorbs less heat per kilogram during evaporation.
+R-1234yf requires greater refrigerant circulation because its refrigeration effect per unit mass is lower.
 
 ### 2. Compressor Inlet Volumetric Flow Change
 
 $$
-\%\Delta\dot V=
-\frac{11.664-10.19}{10.19}\times100
+\%\Delta\dot V
+=\frac{11.664-10.19}{10.19}\times100
 $$
 
 $$
@@ -468,22 +443,22 @@ $$
 
 ### 3. Required Compressor Displacement
 
-The compressor inlet volume flow is related to compressor displacement by:
+The compressor inlet volumetric flow is related to compressor displacement by:
 
 $$
 \dot V_1=\eta_vV_dN
 $$
 
-Assuming identical rotational speed and volumetric efficiency for both refrigerants:
+Assuming unchanged compressor speed and volumetric efficiency:
 
 $$
-\frac{V_{d,yf}}{V_{d,134a}}=
-\frac{\dot V_{1,yf}}{\dot V_{1,134a}}
+\frac{V_{d,yf}}{V_{d,134a}}
+=\frac{\dot V_{1,yf}}{\dot V_{1,134a}}
 $$
 
 $$
-\frac{V_{d,yf}}{V_{d,134a}}=
-\frac{11.664}{10.19}
+\frac{V_{d,yf}}{V_{d,134a}}
+=\frac{11.664}{10.19}
 $$
 
 $$
@@ -495,41 +470,35 @@ The required compressor displacement increases by approximately **14.47%**.
 ### 4. Compressor Power Change
 
 $$
-\%\Delta\dot W_c=
-\frac{1.9784-1.79}{1.79}\times100
+\%\Delta\dot W_c
+=\frac{1.9784-1.79}{1.79}\times100
 $$
 
 $$
 \boxed{\%\Delta\dot W_c=+10.53\%}
 $$
 
-The R-1234yf system requires greater compressor power under the specified operating conditions.
-
 ### 5. Cooling COP Change
 
 $$
-\%\Delta COP=
-\frac{3.2855-3.63}{3.63}\times100
+\%\Delta COP
+=\frac{3.2855-3.63}{3.63}\times100
 $$
 
 $$
 \boxed{\%\Delta COP=-9.49\%}
 $$
 
-The R-1234yf system has a lower cooling coefficient of performance because more compressor work is required for the same cooling capacity.
-
 ### 6. Condenser Heat-Rejection Change
 
 $$
-\%\Delta\dot Q_c=
-\frac{8.4784-8.29}{8.29}\times100
+\%\Delta\dot Q_c
+=\frac{8.4784-8.29}{8.29}\times100
 $$
 
 $$
 \boxed{\%\Delta\dot Q_c=+2.27\%}
 $$
-
-The redesigned system requires slightly greater condenser heat rejection.
 
 ### 7. Operating Pressure Changes
 
@@ -540,7 +509,7 @@ $$
 $$
 
 $$
-\boxed{\Delta P_e=+0.1048\text{ bar}}
+\boxed{\Delta P_e=+0.1048\ \mathrm{bar}}
 $$
 
 Condenser pressure:
@@ -550,56 +519,50 @@ $$
 $$
 
 $$
-\boxed{\Delta P_c=-0.166\text{ bar}}
+\boxed{\Delta P_c=-0.166\ \mathrm{bar}}
 $$
-
-The new refrigerant operates at a slightly higher evaporator pressure and lower condenser pressure compared with R-134a.
 
 ### 8. Engineering Implications
 
-The refrigerant conversion introduces several changes to the system despite maintaining the same cooling capacity and saturation temperatures.
-
 **Compressor Requirements**
 
-The R-1234yf system requires a greater refrigerant mass flow rate and approximately 14.47% higher compressor inlet volumetric flow.
+The R-1234yf system requires approximately 33.65% greater refrigerant mass flow and 14.47% greater inlet volumetric flow.
 
-At the same compressor speed and volumetric efficiency, this translates to a corresponding increase in required compressor displacement.
+Assuming unchanged compressor speed and volumetric efficiency, the compressor requires a corresponding increase in displacement.
 
-Compressor power also increases by approximately 10.53%.
+The required compressor power increases by approximately 10.53%.
 
 **Expansion Valve Requirements**
 
-The expansion valve must accommodate the higher refrigerant mass flow rate while maintaining the required pressure difference.
+The expansion valve must accommodate the increased refrigerant mass flow while maintaining the necessary pressure reduction between the condenser and evaporator.
 
-The altered pressure conditions and flow requirements may therefore require a change in valve sizing or calibration.
+These changes may require adjustments to valve sizing or calibration.
 
 **Condenser Requirements**
 
-The condenser must reject approximately 2.27% more heat than the original system.
+The condenser heat-rejection requirement increases by approximately 2.27%, increasing the thermal load on the condenser.
 
-This increases the thermal load on the condenser even though the required evaporator cooling capacity remains unchanged.
+**Overall System Performance**
 
-**System Efficiency**
-
-The cooling COP decreases by approximately 9.49%, indicating that the R-1234yf system requires more compressor work per unit of cooling under the specified conditions.
+The coefficient of performance decreases by approximately 9.49%, indicating greater compressor work input for the same cooling capacity.
 
 ---
 
 ## Engineering Conclusions
 
-The analysis demonstrated that replacing R-134a with R-1234yf changes several important operating and design requirements of an automotive air-conditioning system.
+This project demonstrated how refrigerant selection affects the performance and mechanical requirements of a vapor-compression refrigeration system.
 
-Although both refrigerants were evaluated at the same evaporator temperature, condenser temperature, and cooling capacity, differences in thermodynamic properties resulted in:
+Although the R-1234yf system maintained the required 6.50 kW cooling capacity and identical saturation temperatures, the conversion produced:
 
-- A 33.65% increase in required refrigerant mass flow.
-- A 14.47% increase in compressor inlet volumetric flow and required compressor displacement.
-- A 10.53% increase in compressor power.
-- A 9.49% decrease in cooling COP.
-- A 2.27% increase in condenser heat rejection.
+- **33.65%** greater refrigerant mass flow.
+- **14.47%** greater inlet volumetric flow and required compressor displacement.
+- **10.53%** greater compressor power input.
+- **9.49%** lower cooling coefficient of performance.
+- **2.27%** greater condenser heat rejection.
 
-These results indicate that refrigerant conversion is not simply a matter of replacing the working fluid. Changes in refrigerant properties can affect compressor sizing, expansion-valve requirements, heat-exchanger loads, and overall system efficiency.
+These results indicate that refrigerant conversion requires consideration of compressor sizing, expansion-valve flow characteristics, condenser heat rejection, and overall energy consumption.
 
-The project reinforced the importance of thermodynamic property evaluation, steady-flow energy balances, isentropic efficiency, and comparative performance analysis in the design and modification of thermal systems.
+The project reinforced the importance of thermodynamic property evaluation and component-level energy balances when redesigning thermal systems.
 
 ## Technical Skills Applied
 
@@ -607,8 +570,8 @@ The project reinforced the importance of thermodynamic property evaluation, stea
 - Steady-flow energy balances
 - Vapor-compression refrigeration-cycle analysis
 - Saturated and superheated refrigerant property tables
-- Liquid-vapor quality and phase determination
+- Liquid-vapor quality calculations
 - Isentropic compressor efficiency
 - Refrigeration coefficient of performance
-- Compressor volumetric flow and displacement analysis
-- Engineering performance comparison
+- Compressor sizing and displacement analysis
+- Comparative thermodynamic performance evaluation
